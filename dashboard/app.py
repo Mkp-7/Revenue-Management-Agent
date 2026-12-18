@@ -1,5 +1,5 @@
 """
-dashboard/app.py — ABG Revenue Intelligence Dashboard
+dashboard/app.py - ABG Revenue Intelligence Dashboard
 Run: streamlit run dashboard/app.py
 """
 
@@ -183,7 +183,7 @@ with st.sidebar:
     st.divider()
 
     active   = [a for a in TOP_50_AIRPORTS if a["code"] in TOP_10_AIRPORTS]
-    opts     = {f"{a['code']} — {a['city']}": a["code"] for a in active}
+    opts     = {f"{a['code']} - {a['city']}": a["code"] for a in active}
     label    = st.selectbox("Airport", list(opts.keys()))
     selected = opts[label]
 
@@ -279,7 +279,7 @@ tab1, tab2, tab3, tab4, tab5 = st.tabs([
 # ── Tab 1: Heatmap ─────────────────────────────────────────────────
 with tab1:
     st.markdown("### Competitor Price Matrix")
-    st.caption(f"Daily rental rates by category at {selected} — darker = more expensive")
+    st.caption(f"Daily rental rates by category at {selected} - darker = more expensive")
 
     if prices_df.empty:
         st.markdown('<div class="empty"><div style="font-size:2.5rem">&#128235;</div><b>No data yet</b><br><small>Run the GitHub Actions pipeline first</small></div>', unsafe_allow_html=True)
@@ -308,15 +308,15 @@ with tab1:
                 [0.9,  "#4338ca"],
                 [1.0,  "#312e81"],
             ],
-            text=[[f"${v:.0f}" if v==v else "—" for v in row] for row in pivot.values],
+            text=[[f"${v:.0f}" if v==v else "-" for v in row] for row in pivot.values],
             texttemplate="%{text}",
             textfont={"size": 13, "color": "white"},
-            hovertemplate="<b>%{y}</b> — %{x}<br><b>$%{z:.2f}/day</b><extra></extra>",
+            hovertemplate="<b>%{y}</b> - %{x}<br><b>$%{z:.2f}/day</b><extra></extra>",
             colorbar=dict(title="$/day", tickprefix="$",
                          tickfont=dict(color="#1e1b4b")),
         ))
         fig.update_layout(
-            title=dict(text=f"Daily Rates — {selected}", font=dict(size=15, color="#1e1b4b")),
+            title=dict(text=f"Daily Rates - {selected}", font=dict(size=15, color="#1e1b4b")),
             height=420, xaxis=dict(side="top", tickfont=dict(size=12)),
             yaxis=dict(tickfont=dict(size=12)), **CHART_BG,
         )
@@ -384,7 +384,7 @@ with tab3:
     st.caption("Price changes ≥20% flagged automatically across all airports")
 
     if not anomalies:
-        st.success("&#10003; No anomalies detected — markets are stable.")
+        st.success("&#10003; No anomalies detected - markets are stable.")
     else:
         for row in anomalies:
             is_spike = row.get("direction") == "spike"
@@ -415,7 +415,7 @@ with tab3:
 
 # ── Tab 4: Competitor Analysis ─────────────────────────────────────
 with tab4:
-    st.markdown(f"### Competitor Breakdown — {selected}")
+    st.markdown(f"### Competitor Breakdown - {selected}")
 
     if prices_df.empty:
         st.markdown('<div class="empty"><div style="font-size:2.5rem">&#128200;</div><b>No data</b></div>', unsafe_allow_html=True)
@@ -469,7 +469,7 @@ with tab4:
 
 # ── Tab 5: Network Overview ────────────────────────────────────────
 with tab5:
-    st.markdown("### Network Overview — All 10 Airports")
+    st.markdown("### Network Overview - All 10 Airports")
     st.caption("Average economy car rate per airport")
 
     if all_df.empty:
