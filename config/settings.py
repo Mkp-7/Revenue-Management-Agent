@@ -1,5 +1,5 @@
 """
-settings.py — Single source of truth for all agents.
+settings.py - Single source of truth for all agents.
 Change airports here and every agent updates automatically.
 """
 
