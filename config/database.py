@@ -1,5 +1,5 @@
 """
-database.py — SQLite schema and connection manager.
+database.py - SQLite schema and connection manager.
 """
 
 import sqlite3
