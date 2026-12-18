@@ -1,5 +1,5 @@
 """
-orchestrator.py — Master Pipeline Runner
+orchestrator.py - Master Pipeline Runner
 Runs all 3 agents for the same 10 airports consistently.
 """
 
@@ -47,20 +47,20 @@ async def run_pipeline():
     conn.close()
 
     if prices_count > 0 and recs_count > 0:
-        logger.success("✅ Fresh data already exists ({} prices, {} recs) — skipping pipeline", 
+        logger.success("✅ Fresh data already exists ({} prices, {} recs) - skipping pipeline", 
                        prices_count, recs_count)
         logger.info("   Delete the database to force a fresh run.")
         return
 
-    logger.info("   No data found — running full pipeline")
+    logger.info("   No data found - running full pipeline")
 
-    logger.info("\n📦 STEP 1/3 — Competitor Price Engine")
+    logger.info("\n📦 STEP 1/3 - Competitor Price Engine")
     await scrape_all_airports(AIRPORTS)
 
-    logger.info("\n📡 STEP 2/3 — Demand Signal Monitor")
+    logger.info("\n📡 STEP 2/3 - Demand Signal Monitor")
     await collect_all_demand_signals(AIRPORTS)
 
-    logger.info("\n🤖 STEP 3/3 — AI Pricing Recommendations")
+    logger.info("\n🤖 STEP 3/3 - AI Pricing Recommendations")
     run_all_airports(limit=10)
 
     elapsed = (datetime.now() - start).total_seconds()
@@ -73,7 +73,7 @@ def run_pipeline_sync():
 
 def run_scheduled():
     init_db()
-    logger.info("⏰ Scheduler — every {} hours", SCRAPE_INTERVAL_HRS)
+    logger.info("⏰ Scheduler - every {} hours", SCRAPE_INTERVAL_HRS)
     run_pipeline_sync()
     schedule.every(SCRAPE_INTERVAL_HRS).hours.do(run_pipeline_sync)
     while True:
