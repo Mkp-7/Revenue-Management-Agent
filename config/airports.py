@@ -1,5 +1,5 @@
 """
-airports.py — Top 50 US airports with verified IATA, ICAO codes and coordinates.
+airports.py - Top 50 US airports with verified IATA, ICAO codes and coordinates.
 """
 
 TOP_50_AIRPORTS = [
